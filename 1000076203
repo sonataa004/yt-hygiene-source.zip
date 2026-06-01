@@ -1,0 +1,73 @@
+# YT Hygiene — Digital Screen Time Dashboard
+
+Śledź czas spędzony na YouTube, sesje, kolejki i limity dzienne.
+
+## Wymagania
+
+- Node.js 18+
+- npm
+
+## Uruchomienie lokalnie
+
+```bash
+# 1. Zainstaluj zależności
+npm install
+
+# 2. Uruchom serwer deweloperski
+npm run dev
+```
+
+Otwórz http://localhost:5000
+
+## Wdrożenie produkcyjne
+
+```bash
+# 1. Zbuduj aplikację
+npm run build
+
+# 2. Uruchom serwer produkcyjny
+NODE_ENV=production node dist/index.cjs
+```
+
+Aplikacja działa na porcie 5000. Dane zapisywane są lokalnie w pliku `data.db` (SQLite).
+
+## Darmowy hosting — Railway (zalecane)
+
+1. Załóż konto na https://railway.app
+2. Utwórz nowy projekt → "Deploy from GitHub" lub "Empty project"
+3. Prześlij pliki (lub połącz z GitHub)
+4. Railway automatycznie wykryje Node.js i uruchomi `npm run build && node dist/index.cjs`
+5. Ustaw zmienną środowiskową: `NODE_ENV=production`
+6. Gotowe — Railway da Ci publiczny URL
+
+## Darmowy hosting — Render
+
+1. Załóż konto na https://render.com
+2. Nowy "Web Service" → połącz z repozytorium GitHub
+3. Build command: `npm install && npm run build`
+4. Start command: `NODE_ENV=production node dist/index.cjs`
+5. Wybierz plan Free
+
+## Zmienne środowiskowe
+
+| Zmienna | Domyślnie | Opis |
+|---------|-----------|------|
+| `PORT` | `5000` | Port serwera |
+| `NODE_ENV` | `development` | Tryb uruchomienia |
+
+## Struktura projektu
+
+```
+yt-hygiene/
+├── client/          # Frontend React + Vite
+│   ├── src/
+│   │   ├── pages/   # Dashboard, Sessions, Queue, Notifications, Settings
+│   │   └── components/
+│   └── public/      # Ikony PWA, manifest
+├── server/          # Backend Express
+│   ├── routes.ts    # API endpoints
+│   └── storage.ts   # SQLite (Drizzle ORM)
+├── shared/
+│   └── schema.ts    # Typy danych
+└── data.db          # Baza danych (tworzona automatycznie)
+```
